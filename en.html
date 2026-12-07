@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Physics and IT Resources | Hristinka Bozhikova</title>
+    <meta name="description" content="Free Bulgarian-language physics, astronomy and IT resources for grades 8–10: interactive lessons, simulations, calculators and quizzes by Hristinka Bozhikova.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://hbgeorgieva-code.github.io/fizika2/en.html">
+    <meta property="og:title" content="Interactive Physics and IT Resources">
+    <meta property="og:description" content="Free Bulgarian-language educational resources for grades 8–10">
+    <meta property="og:image" content="https://hbgeorgieva-code.github.io/fizika2/1111.png">
+    <meta property="og:url" content="https://hbgeorgieva-code.github.io/fizika2/en.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0e17;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-main: #1a202c;
+            --text-muted: #4a5568;
+            
+            /* Цветове за класовете */
+            --class8-color: #ff4757;  /* Ярко червено/розово */
+            --class9-color: #00d2d3;  /* Тюркоазено синьо */
+            --class10-color: #2ed573; /* Ярко зелено */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(circle at top, #1a1e36 0%, #0b0e17 100%);
+            color: #ffffff;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Банер / Хедър с изображението */
+        .hero-banner {
+            width: 100%;
+            max-width: 1200px;
+            margin: 20px auto 0;
+            padding: 0 20px;
+        }
+
+        .hero-banner img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 20px rgba(108, 92, 231, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Основен контейнер за картите */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto 60px;
+            padding: 0 20px;
+        }
+
+        .carousel-title {
+            text-align: center;
+            margin-bottom: 22px;
+            font-family: 'Fredoka', cursive;
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+        }
+
+        .carousel {
+            position: relative;
+            padding: 0 58px;
+        }
+
+        .grid {
+            display: flex;
+            gap: 24px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+            padding: 10px 4px 22px;
+        }
+
+        .grid::-webkit-scrollbar { display: none; }
+
+        /* Карта за приложение */
+        .card {
+            flex: 0 0 calc((100% - 48px) / 3);
+            scroll-snap-align: start;
+            background: var(--card-bg);
+            color: var(--text-main);
+            border-radius: 24px;
+            padding: 28px 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Ивица за съответния клас */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+        }
+
+        .card.class-8::before { background-color: var(--class8-color); }
+        .card.class-9::before { background-color: var(--class9-color); }
+        .card.class-10::before { background-color: var(--class10-color); }
+
+        /* Значка за класа */
+        .badge {
+            font-family: 'Fredoka', cursive;
+            padding: 6px 18px;
+            border-radius: 20px;
+            color: white;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .class-8 .badge { background-color: var(--class8-color); }
+        .class-9 .badge { background-color: var(--class9-color); }
+        .class-10 .badge { background-color: var(--class10-color); }
+
+        .card h2 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--text-main);
+            font-weight: 800;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        /* Контейнер за QR код */
+        .qr-container {
+            background: #f1f5f9;
+            padding: 15px;
+            border-radius: 18px;
+            margin-bottom: 20px;
+            border: 2px dashed #cbd5e1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .qr-container img {
+            width: 130px;
+            height: 130px;
+            border-radius: 8px;
+        }
+
+        .qr-label {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-top: 8px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Бутон за отваряне */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 12px 20px;
+            border-radius: 14px;
+            color: white;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1rem;
+            transition: opacity 0.2s, transform 0.1s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .class-8 .btn { background-color: var(--class8-color); }
+        .class-9 .btn { background-color: var(--class9-color); }
+        .class-10 .btn { background-color: var(--class10-color); }
+
+        .carousel-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 2;
+            width: 46px;
+            height: 46px;
+            border: 0;
+            border-radius: 50%;
+            background: #ffffff;
+            color: #111827;
+            font-size: 1.8rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(0,0,0,.35);
+        }
+
+        .carousel-button.prev { left: 0; }
+        .carousel-button.next { right: 0; }
+
+        .dots {
+            display: flex;
+            justify-content: center;
+            gap: 9px;
+            margin-top: 8px;
+        }
+
+        .dot {
+            width: 11px;
+            height: 11px;
+            border: 0;
+            border-radius: 50%;
+            background: #64748b;
+            cursor: pointer;
+        }
+
+        .dot.active { background: #ffffff; transform: scale(1.25); }
+
+        @media (max-width: 900px) {
+            .card { flex-basis: calc((100% - 24px) / 2); }
+        }
+
+        @media (max-width: 620px) {
+            .container { padding: 0 12px; }
+            .carousel { padding: 0 8px; }
+            .card { flex-basis: 100%; }
+            .carousel-button {
+                width: 40px;
+                height: 40px;
+                background: rgba(255,255,255,.94);
+            }
+            .carousel-button.prev { left: -4px; }
+            .carousel-button.next { right: -4px; }
+        }
+
+        /* Футър */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #a0aec0;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+<style>
+nav{max-width:1200px;margin:auto;padding:16px 20px;display:flex;flex-wrap:wrap;gap:18px;align-items:center}nav a,footer a{color:#b9d8ff}nav strong{margin-right:auto}.hero-banner img{max-height:360px;object-fit:contain;background:#101b39}.container{margin-top:24px}.carousel{padding:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));overflow:visible;gap:20px}.card{padding:20px}.card[hidden]{display:none}.card:hover{transform:none}.qr-container{padding:8px;margin-bottom:12px}.qr-container img{width:100px;height:100px}.carousel-button,.dots{display:none}.filters{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}.filters label{flex:1 1 180px}.filters input,.filters select{display:block;width:100%;padding:12px;border-radius:10px;border:1px solid #7890b5;font:inherit;background:white;color:#182238}.intro{color:#dbeafe;text-align:center}.class-all::before{background:#4169e1}.class-all .badge,.class-all .btn{background:#3155ba}.maintenance{color:#9a3412;font-weight:bold;margin-bottom:12px}.class-8 .btn,.class-8 .badge{background:#bd3045}.class-9 .btn,.class-9 .badge{background:#087d80}.class-10 .btn,.class-10 .badge{background:#187644}a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fbbf24;outline-offset:3px}
+</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Interactive Physics and IT Resources","url":"https://hbgeorgieva-code.github.io/fizika2/en.html","inLanguage":"en","author":{"@type":"Person","name":"Hristinka Bozhikova"},"description":"Catalogue of Bulgarian-language educational resources."}</script><link rel="alternate" hreflang="bg" href="https://hbgeorgieva-code.github.io/fizika2/"><link rel="alternate" hreflang="en" href="https://hbgeorgieva-code.github.io/fizika2/en.html"></head>
+<body><nav aria-label="Main navigation"><strong>Physics and Information Technology</strong><a href="#catalog">Resources</a><a href="author.html#english">About the author</a><a href="./" lang="bg">BG</a><a href="en.html" aria-current="page">EN</a></nav>
+
+    <!-- Шапка с вашето изображение -->
+    <header class="hero-banner">
+        <img src="1111.png" alt="Physics and astronomy — Hristinka Bozhikova">
+    </header>
+
+    <!-- Карусел с приложенията -->
+    <main class="container" id="catalog">
+        <h1 class="carousel-title">Interactive Physics and IT Resources</h1><p class="intro">Free educational resources by Hristinka Bozhikova. All linked applications are in Bulgarian.</p><div class="filters"><label>Search<input id="search" type="search" placeholder="Example: light"></label><label>Grade<select id="grade"><option value="">All grades</option><option value="8">Grade 8</option><option value="9">Grade 9</option><option value="10">Grade 10</option><option value="all">Multiple grades</option></select></label><label>Subject<select id="subject"><option value="">All subjects</option><option value="Физика и астрономия">Physics and astronomy</option><option value="Информационни технологии">Information technology</option></select></label><label>Category<select id="category"><option value="">All categories</option><option value="уроци">Lessons</option><option value="симулации">Simulations</option><option value="калкулатори">Calculators</option><option value="игри">Games</option><option value="тестове">Quizzes</option></select></label></div><p id="count" aria-live="polite"></p>
+        <div class="carousel">
+            
+            <div class="grid" id="apps-carousel">
+
+            <!-- 8. КЛАС - МЕХАНИКА -->
+            <div class="card class-8" data-grade="8" data-category="симулации игри тестове калкулатори">
+                <span class="badge">Grade 8</span>
+                <h2>Mechanics</h2>
+                <p>Interactive mechanics exercises, simulations, games and problems for grade 8.</p>
+                
+                <div class="qr-container">
+                    <img loading="lazy" width="100" height="100" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://fizika-8-mehanika.netlify.app/" alt="Resource QR code">
+                    <div class="qr-label">Scan with your phone</div>
+                </div>
+
+                <a href="https://fizika-8-mehanika.netlify.app/" target="_blank" rel="noopener" class="btn">Open resource</a>
+            </div>
+
+            <!-- 8. КЛАС - ТОПЛИННИ ЯВЛЕНИЯ -->
+            <div class="card class-8" data-grade="8" data-category="уроци симулации">
+                <span class="badge">Grade 8</span>
+                <h2>Thermal Phenomena</h2>
+                <p>Learning materials, processes and simulations about thermal phenomena.</p>
+                
+                <div class="qr-container">
+                    <img loading="lazy" width="100" height="100" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://8-toplinni-yavlenia.netlify.app/" alt="Resource QR code">
+                    <div class="qr-label">Scan with your phone</div>
+                </div>
+
+                <a href="https://8-toplinni-yavlenia.netlify.app/" target="_blank" rel="noopener" class="btn">Open resource</a>
+            </div>
+
+            <!-- 8. КЛАС - КАЛКУЛАТОР СКОРОСТ И УСКОРЕНИЕ -->
+            <div class="card class-8" data-grade="8" data-category="калкулатори">
+                <span class="badge">Grade 8</span>
+                <h2>Speed and Acceleration Calculator</h2>
+                <p>Calculate speed, acceleration and distance.</p>
+                
+                <div class="qr-container">
+                    <img loading="lazy" width="100" height="100" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://kalkulatorskorostuskorenie8klas.netlify.app/" alt="Resource QR code">
+                    <div class="qr-label">Scan with your phone</div>
+                </div>
+
+                <a href="https://kalkulatorskorostuskorenie8klas.netlify.app/" target="_blank" rel="noopener" class="btn">Open resource</a>
+            </div>
+
+            <!-- 9. КЛАС - ЕЛЕКТРИЧЕН ТОК -->
+            <div class="card class-9" data-grade="9" data-category="уроци">
+                <span class="badge">Grade 9</span>
+                <h2>Electric Current</h2>
+                <p>Lessons on electric current, laws, circuits and practical problems.</p>
+                
+                <div class="qr-container">
+                    <img loading="lazy" width="100" height="100" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://fizika-9-elektrichen-tok.netlify.app/" alt="Resource QR code">
+                    <div class="qr-label">Scan with your phone</div>
+                </div>
+
+                <a href="https://fizika-9-elektrichen-tok.netlify.app/" target="_blank" rel="noopener" class="btn">Open resource</a>
+            </div>
+
+            <!-- 9. КЛАС - ХАРМОНИЧНО ТРЕПТЕНЕ -->
+            <div class="card class-9" data-grade="9" data-category="уроци">
+                <span class="badge">Grade 9</span>
+                <h2>Harmonic Oscillation</h2>
+                <p>Interactive materials and problems on mechanical oscillations and waves.</p>
+                
+                <div class="qr-container">
+                    <img loading="lazy" width="100" height="100" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://fizika-9-harmonichno-treptene.netlify.app/" alt="Resource QR code">
+                    <div class="qr-label">Scan with your phone</div>
+                </div>
+
+                <a href="https://fizika-9-harmonichno-treptene.netlify.app/" target="_blank" rel="noopener" class="btn">Open resource</a>
+            </div>
+
+            <!-- 10. КЛАС - СВЕТЛИНА И ОПТИКА -->
+            <div class="card class-10" data-grade="10" data-category="уроци симулации">
+                <span class="badge">Grade 10</span>
+                <h2>Light and Optics</h2>
+                <p>Interactive optics lessons and simulations on reflection and refraction.</p>
+                
+                <div class="qr-container">
+                    <img loading="lazy" width="100" height="100" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://optika10klasfizizkaiastronomi.netlify.app/" alt="Resource QR code">
+                    <div class="qr-label">Scan with your phone</div>
+                </div>
+
+                <a href="https://optika10klasfizizkaiastronomi.netlify.app/" target="_blank" rel="noopener" class="btn">Open resource</a>
+            </div>
+
+            <div class="card class-8" data-grade="8" data-category="игри"><span class="badge">Grade 8</span><h2>Mission 01 – Newton’s First Law</h2><p>An interactive mission exploring inertia.</p><div class="qr-container"><img loading="lazy" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https%3A%2F%2Fhbgeorgieva-code.github.io%2Fprotokol-01%2F" alt="Resource QR code"><div class="qr-label">Scan with your phone</div></div><a href="https://hbgeorgieva-code.github.io/protokol-01/" target="_blank" rel="noopener" class="btn">Open resource</a></div>
+<div class="card class-8" data-grade="8" data-category="калкулатори"><span class="badge">Grade 8</span><h2>Mechanics Calculator</h2><p>Practical mechanics calculations.</p><div class="qr-container"><img loading="lazy" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https%3A%2F%2Finquisitive-piroshki-2a50a4.netlify.app%2F" alt="Resource QR code"><div class="qr-label">Scan with your phone</div></div><a href="https://inquisitive-piroshki-2a50a4.netlify.app/" target="_blank" rel="noopener" class="btn">Open resource</a></div>
+<div class="card class-10" data-grade="10" data-category="уроци"><span class="badge">Grade 10</span><h2>From the Atom to the Cosmos</h2><p>The microscopic world, atomic nuclei and the universe.</p><div class="qr-container"><img loading="lazy" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https%3A%2F%2Fbozhikova.eu%2Fatom%2F" alt="Resource QR code"><div class="qr-label">Scan with your phone</div></div><a href="https://bozhikova.eu/atom/" target="_blank" rel="noopener" class="btn">Open resource</a></div>
+<div class="card class-10" data-grade="10" data-category="симулации"><span class="badge">Grade 10</span><h2>Light Phenomena</h2><p>An interactive virtual optics laboratory.</p><div class="qr-container"><img loading="lazy" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https%3A%2F%2Flightlore-interactive.lovable.app%2F" alt="Resource QR code"><div class="qr-label">Scan with your phone</div></div><a href="https://lightlore-interactive.lovable.app/" target="_blank" rel="noopener" class="btn">Open resource</a></div>
+<div class="card class-all" data-grade="all" data-category="тестове"><span class="badge">Multiple grades</span><h2>PISA Practice</h2><p>Scientific literacy exercises.</p><div class="qr-container"><img loading="lazy" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https%3A%2F%2Fbozhikova.eu%2Fpisa%2F" alt="Resource QR code"><div class="qr-label">Scan with your phone</div></div><a href="https://bozhikova.eu/pisa/" target="_blank" rel="noopener" class="btn">Open resource</a></div>
+<div class="card class-10" data-grade="10" data-category="уроци симулации тестове" data-subject="Физика и астрономия"><span class="badge">Grade 10</span><h2>Electromagnetic Phenomena</h2><p>Theory, simulations, virtual labs, problems, an escape room and a final quiz.</p><div class="qr-container"><img loading="lazy" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=https%3A%2F%2Fapp-creation-e906b2.netlify.app%2F" alt="Resource QR code"><div class="qr-label">Scan with your phone</div></div><a href="https://app-creation-e906b2.netlify.app/" target="_blank" rel="noopener" class="btn">Open resource</a></div>
+<div class="card class-10" data-grade="10" data-category="игри тестове" data-subject="Информационни технологии"><span class="badge">Grade 10</span><h2>IT Show – Grade 10</h2><p>Five interactive IT quizzes with points, a timer and a certificate.</p><div class="qr-container"><img loading="lazy" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=https%3A%2F%2Fincomparable-jalebi-fb0fcc.netlify.app%2F" alt="Resource QR code"><div class="qr-label">Scan with your phone</div></div><a href="https://incomparable-jalebi-fb0fcc.netlify.app/" target="_blank" rel="noopener" class="btn">Open resource</a></div>
+<div class="card class-8" data-grade="8" data-category="игри тестове" data-subject="Физика и астрономия"><span class="badge">Grade 8</span><h2>Energy Quiz</h2><p>Ten energy questions with points and answer explanations.</p><div class="qr-container"><img loading="lazy" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=https%3A%2F%2Fcheerful-fudge-f9f0ab.netlify.app%2Fenergia%2F" alt="Resource QR code"><div class="qr-label">Scan with your phone</div></div><a href="https://cheerful-fudge-f9f0ab.netlify.app/energia/" target="_blank" rel="noopener" class="btn">Open resource</a></div>
+<div class="card class-8" data-grade="8" data-category="симулации" data-subject="Физика и астрономия"><span class="badge">Grade 8</span><h2>Motion Graphs</h2><p>Motion simulation with adjustable initial conditions and position, velocity and acceleration graphs.</p><div class="qr-container"><img loading="lazy" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=https%3A%2F%2Fcheerful-fudge-f9f0ab.netlify.app%2Fgrafiki%2F" alt="Resource QR code"><div class="qr-label">Scan with your phone</div></div><a href="https://cheerful-fudge-f9f0ab.netlify.app/grafiki/" target="_blank" rel="noopener" class="btn">Open resource</a></div>
+<div class="card class-9" data-grade="9" data-category="симулации калкулатори" data-subject="Физика и астрономия"><span class="badge">Grade 9</span><h2>Electrical Work and Power</h2><p>A virtual circuit for calculating current, power, work and energy costs.</p><div class="qr-container"><img loading="lazy" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=https%3A%2F%2Fcheerful-fudge-f9f0ab.netlify.app%2Felektricheski-tok%2F" alt="Resource QR code"><div class="qr-label">Scan with your phone</div></div><a href="https://cheerful-fudge-f9f0ab.netlify.app/elektricheski-tok/" target="_blank" rel="noopener" class="btn">Open resource</a></div>
+</div>
+            
+        </div>
+        </main>
+
+    <footer>
+        <p>© Hristinka Bozhikova | Physics, astronomy and information technology</p>
+    <p><a href="https://bozhikova.eu/">Professional portfolio</a></p></footer>
+
+    <script>const cards=[...document.querySelectorAll('.card')];const search=document.querySelector('#search'),grade=document.querySelector('#grade'),category=document.querySelector('#category'),subject=document.querySelector('#subject');function filter(){let n=0;const q=search.value.trim().toLocaleLowerCase('bg');for(const card of cards){const visible=(!q||card.textContent.toLocaleLowerCase('bg').includes(q))&&(!grade.value||card.dataset.grade===grade.value)&&(!subject.value||(card.dataset.subject||'Физика и астрономия')===subject.value)&&(!category.value||card.dataset.category.split(' ').includes(category.value));card.hidden=!visible;if(visible)n++;}document.querySelector('#count').textContent=n?'Resources found: '+n:'No matching resources.';}search.addEventListener('input',filter);grade.addEventListener('change',filter);category.addEventListener('change',filter);subject.addEventListener('change',filter);filter();</script>
+
+</body>
+</html>
