@@ -394,7 +394,7 @@ nav{max-width:1200px;margin:auto;padding:16px 20px;display:flex;flex-wrap:wrap;g
 
     <footer>
         <p>© Христинка Божикова | Физика и астрономия и информационни технологии</p>
-    <p><a href="https://bozhikova.eu/">Професионално портфолио</a></p></footer>
+    <p><a href="https://bozhikova.eu/">Професионално портфолио</a></p><p><a href="https://www.youtube.com/@%D0%A5%D1%80%D0%B8%D1%81%D1%82%D0%B8%D0%BD%D0%BA%D0%B0%D0%91%D0%BE%D0%B6%D0%B8%D0%BA%D0%BE%D0%B2%D0%B0" target="_blank" rel="noopener noreferrer" style="color:#b9d8ff;text-decoration:underline">Образователни видеа в YouTube</a></p></footer>
 
     <script>const cards=[...document.querySelectorAll('.card')];const search=document.querySelector('#search'),grade=document.querySelector('#grade'),category=document.querySelector('#category'),subject=document.querySelector('#subject');function filter(){let n=0;const q=search.value.trim().toLocaleLowerCase('bg');for(const card of cards){const visible=(!q||card.textContent.toLocaleLowerCase('bg').includes(q))&&(!grade.value||card.dataset.grade===grade.value)&&(!subject.value||(card.dataset.subject||'Физика и астрономия')===subject.value)&&(!category.value||card.dataset.category.split(' ').includes(category.value));card.hidden=!visible;if(visible)n++;}document.querySelector('#count').textContent=n?'Намерени ресурси: '+n:'Няма ресурси по избраните критерии.';}search.addEventListener('input',filter);grade.addEventListener('change',filter);category.addEventListener('change',filter);subject.addEventListener('change',filter);filter();</script>
 
